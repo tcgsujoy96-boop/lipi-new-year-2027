@@ -1,288 +1,79 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy New Year 2027, Lipi ❤️</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            min-height: 100vh;
-            background: radial-gradient(circle at bottom, #1b1035 0%, #090414 100%);
-            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #fff;
-            padding: 15px;
-        }
-        canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
-        #intro-screen {
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle, #2a0826, #0d0211);
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 20px;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
-        }
-        .gift-icon {
-            font-size: 5rem;
-            animation: bounce 1.5s infinite;
-            margin-bottom: 15px;
-            filter: drop-shadow(0 0 20px rgba(255, 77, 121, 0.8));
-        }
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-15px) scale(1.1); }
-        }
-        .intro-title {
-            font-size: 1.6rem;
-            color: #ffd1dc;
-            margin-bottom: 25px;
-            font-weight: 600;
-        }
-        .open-btn {
-            background: linear-gradient(45deg, #ff2a6d, #ff758c);
-            color: white;
-            border: none;
-            padding: 15px 35px;
-            font-size: 1.15rem;
-            font-weight: 600;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 0 25px rgba(255, 42, 109, 0.7);
-            font-family: 'Hind Siliguri', sans-serif;
-            transition: transform 0.2s;
-        }
-        .open-btn:active {
-            transform: scale(0.95);
-        }
-        .main-card {
-            position: relative;
-            z-index: 5;
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 28px;
-            padding: 35px 25px;
-            max-width: 430px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 117, 151, 0.15);
-            opacity: 0;
-            transform: scale(0.85);
-            transition: all 1s ease;
-        }
-        .main-card.show {
-            opacity: 1;
-            transform: scale(1);
-        }
-        .music-control {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: #fff;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            font-size: 1.1rem;
-        }
-        .year-badge {
-            display: inline-block;
-            background: linear-gradient(90deg, #ff9a9e, #fad0c4);
-            color: #2b0927;
-            padding: 4px 16px;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-        }
-        .year-title {
-            font-size: 3.6rem;
-            font-weight: 700;
-            background: linear-gradient(to right, #ff758c, #ff7eb3, #ffd1ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1.1;
-            text-shadow: 0 5px 25px rgba(255, 117, 140, 0.4);
-        }
-        .lipi-name {
-            font-family: 'Great Vibes', cursive;
-            font-size: 3.3rem;
-            color: #ff8fa3;
-            margin: 5px 0 15px;
-            text-shadow: 0 0 15px rgba(255, 143, 163, 0.7);
-        }
-        .typing-text {
-            font-size: 1.05rem;
-            line-height: 1.75;
-            color: #f8e8ee;
-            min-height: 95px;
-            margin-bottom: 22px;
-        }
-        .love-btn {
-            background: linear-gradient(45deg, #ff416c, #ff4b2b);
-            border: none;
-            padding: 13px 28px;
-            color: white;
-            font-size: 1rem;
-            font-weight: 600;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 8px 25px rgba(255, 65, 108, 0.5);
-            font-family: 'Hind Siliguri', sans-serif;
-            transition: 0.3s;
-        }
-        .love-btn:hover {
-            transform: translateY(-2px);
-        }
-        .secret-note {
-            display: none;
-            margin-top: 20px;
-            padding: 16px;
-            background: linear-gradient(135deg, rgba(255, 77, 121, 0.2), rgba(255, 154, 158, 0.15));
-            border: 1px solid rgba(255, 143, 163, 0.4);
-            border-radius: 16px;
-            font-size: 1rem;
-            line-height: 1.65;
-            color: #fff0f5;
-            animation: fadeUp 0.7s ease;
-        }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027, Lipi ❤️</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:radial-gradient(circle at bottom,#1b1035,#090414);font-family:'Hind Siliguri',sans-serif;overflow:hidden;display:flex;justify-content:center;align-items:center;color:#fff;padding:15px}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#intro{position:fixed;inset:0;background:radial-gradient(circle,#2a0826,#0d0211);z-index:100;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.gift{font-size:5rem;animation:b 1.5s infinite;margin-bottom:15px}
+@keyframes b{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.title{font-size:1.5rem;color:#ffd1dc;margin-bottom:25px;font-weight:600}
+.btn{background:linear-gradient(45deg,#ff2a6d,#ff758c);color:#fff;border:none;padding:15px 35px;font-size:1.15rem;font-weight:600;border-radius:50px;cursor:pointer;box-shadow:0 0 25px rgba(255,42,109,.7);font-family:'Hind Siliguri',sans-serif}
+.card{position:relative;z-index:10;background:rgba(255,255,255,.08);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.2);border-radius:28px;padding:35px 25px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6);display:none}
+.m-btn{position:absolute;top:15px;right:15px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+.yr{font-size:3.6rem;font-weight:700;background:linear-gradient(to right,#ff758c,#ffd1ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
+.name{font-family:'Great Vibes',cursive;font-size:3.2rem;color:#ff8fa3;margin:5px 0 15px}
+.msg{font-size:1.05rem;line-height:1.75;color:#f8e8ee;min-height:95px;margin-bottom:22px}
+.note{display:none;margin-top:20px;padding:16px;background:rgba(255,77,121,.2);border:1px solid rgba(255,143,163,.4);border-radius:16px;font-size:1rem;line-height:1.65;color:#fff0f5}
+</style>
 </head>
 <body>
-
-    <audio id="bgMusic" loop>
-        <source src="https://pixabay.com" type="audio/mpeg">
-    </audio>
-
-    <div id="intro-screen">
-        <div class="gift-icon">🎁</div>
-        <div class="intro-title">লিপি, তোমার জন্য ২০২৭ সালের<br>একটি বিশেষ সারপ্রাইজ আছে ❤️</div>
-        <button class="open-btn" onclick="startSurprise()">সারপ্রাইজ ওপেন করো ✨</button>
-    </div>
-
-    <canvas id="fireworksCanvas"></canvas>
-
-    <div class="main-card" id="mainCard">
-        <button class="music-control" id="musicBtn" onclick="toggleMusic()" title="Music On/Off">🎵</button>
-        
-        <div class="year-badge">WELCOME</div>
-        <div class="year-title">2027</div>
-        <div class="lipi-name">Happy New Year, Lipi ❤️</div>
-        
-        <div class="typing-text" id="typingText"></div>
-        
-        <button class="love-btn" onclick="revealLetter()">গোপন বার্তাটি পড়ো 💌</button>
-        
-        <div class="secret-note" id="secretNote">
-            💖 <strong>প্রিয় লিপি,</strong><br>
-            নতুন বছরের প্রতিটি সূর্যোদয় তোমার মুখে হাসি ফোটাক। ২০২৬-এর সব সুন্দর স্মৃতি সাথে নিয়ে ২০২৭ সালেও আমি শুধু তোমারই পাশে থাকতে চাই। অনেক ভালোবাসি তোমায়! 🥂✨
-        </div>
-    </div>
-
-    <script src="https://jsdelivr.net"></script>
-    <script>
-        const music = document.getElementById('bgMusic');
-        const musicBtn = document.getElementById('musicBtn');
-        let isPlaying = false;
-
-        const message = "নতুন বছরের প্রতিটি মুহূর্ত তোমার জীবনে নিয়ে আসুক অফুরন্ত ভালোবাসা, সুখ আর সাফল্য। ২০২৭ সাল হোক আমাদের জীবনের সবচেয়ে সুন্দর এবং স্মরণীয় অধ্যায়... ✨";
-        let charIndex = 0;
-
-        function startSurprise() {
-            const intro = document.getElementById('intro-screen');
-            intro.style.opacity = '0';
-            setTimeout(() => intro.style.display = 'none', 800);
-
-            document.getElementById('mainCard').classList.add('show');
-
-            music.play().then(() => {
-                isPlaying = true;
-                musicBtn.innerText = '🔊';
-            }).catch(() => {
-                musicBtn.innerText = '🔇';
-            });
-
-            confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
-            typeWriter();
-            initFireworks();
-        }
-
-        function toggleMusic() {
-            if (isPlaying) {
-                music.pause();
-                musicBtn.innerText = '🔇';
-                isPlaying = false;
-            } else {
-                music.play();
-                musicBtn.innerText = '🔊';
-                isPlaying = true;
-            }
-        }
-
-        function typeWriter() {
-            if (charIndex < message.length) {
-                document.getElementById('typingText').innerHTML += message.charAt(charIndex);
-                charIndex++;
-                setTimeout(typeWriter, 45);
-            }
-        }
-
-        function revealLetter() {
-            document.getElementById('secretNote').style.display = 'block';
-            confetti({
-                particleCount: 150,
-                spread: 100,
-                origin: { y: 0.7 }
-            });
-        }
-
-        function initFireworks() {
-            const canvas = document.getElementById('fireworksCanvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-
-            window.addEventListener('resize', () => {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            });
-
-            let particles = [];
-            const colors = ['#ff4d79', '#ffbe0b', '#fb5607', '#ff006e', '#8338ec', '#3a86ff', '#00f5d4'];
-
-            function createFirework() {
-                const x = Math.random() * canvas.width;
-                const y = Math.random() * (canvas.height * 0.5);
+<audio id="bgm" loop preload="auto">
+  <source src="https://soundhelix.com" type="audio/mpeg">
+</audio>
+<div id="intro">
+  <div class="gift">🎁</div>
+  <div class="title">লিপি, তোমার জন্য ২০২৭ সালের<br>একটি বিশেষ সারপ্রাইজ আছে ❤️</div>
+  <button type="button" class="btn" onclick="openCard()">সারপ্রাইজ ওপেন করো ✨</button>
+</div>
+<canvas id="fw"></canvas>
+<div class="card" id="card">
+  <button type="button" class="m-btn" id="mBtn" onclick="toggleM()">🔊</button>
+  <div class="yr">2027</div>
+  <div class="name">Happy New Year, Lipi ❤️</div>
+  <div class="msg" id="txt"></div>
+  <button type="button" class="btn" onclick="document.getElementById('note').style.display='block'">গোপন বার্তাটি পড়ো 💌</button>
+  <div class="note" id="note">💖 <strong>প্রিয় লিপি,</strong><br>নতুন বছরের প্রতিটি সূর্যোদয় তোমার মুখে হাসি ফোটাক। ২০২৬-এর সব সুন্দর স্মৃতি সাথে নিয়ে ২০২৭ সালেও আমি শুধু তোমারই পাশে থাকতে চাই। অনেক ভালোবাসি তোমায়! 🥂✨</div>
+</div>
+<script>
+var bgm=document.getElementById('bgm'),mBtn=document.getElementById('mBtn'),play=false,i=0;
+var str="নতুন বছরের প্রতিটি মুহূর্ত তোমার জীবনে নিয়ে আসুক অফুরন্ত ভালোবাসা, সুখ আর সাফল্য। ২০২৭ সাল হোক আমাদের জীবনের সবচেয়ে সুন্দর এবং স্মরণীয় অধ্যায়... ✨";
+function openCard(){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('card').style.display='block';
+  bgm.play().then(()=>{play=true;mBtn.innerText='🔊'}).catch(()=>{mBtn.innerText='🔇'});
+  typeW();fire();
+}
+function toggleM(){
+  if(play){bgm.pause();mBtn.innerText='🔇';play=false}
+  else{bgm.play();mBtn.innerText='🔊';play=true}
+}
+function typeW(){
+  if(i<str.length){document.getElementById('txt').innerHTML+=str.charAt(i);i++;setTimeout(typeW,45)}
+}
+function fire(){
+  var c=document.getElementById('fw'),x=c.getContext('2d'),p=[],cols=['#ff4d79','#ffbe0b','#ff006e','#8338ec','#00f5d4'];
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  setInterval(()=>{
+    var cx=Math.random()*c.width,cy=Math.random()*(c.height*.5),cl=cols[Math.floor(Math.random()*cols.length)];
+    for(var k=0;k<35;k++){var a=(Math.PI*2*k)/35,s=Math.random()*4+1;p.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,al:1,cl:cl})}
+  },1000);
+  function loop(){
+    x.fillStyle='rgba(9,4,20,0.2)';x.fillRect(0,0,c.width,c.height);
+    for(var j=p.length-1;j>=0;j--){
+      var o=p[j];o.x+=o.vx;o.y+=o.vy;o.vy+=.04;o.al-=.015;
+      if(o.al<=0)p.splice(j,1);
+      else{x.globalAlpha=o.al;x.beginPath();x.arc(o.x,o.y,2.5,0,Math.PI*2);x.fillStyle=o.cl;x.fill()}
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+}
+</script>
+</body>
+</html>
