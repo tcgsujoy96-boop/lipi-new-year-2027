@@ -7,34 +7,48 @@
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;background:radial-gradient(circle at top,#2b0927,#090414);font-family:'Hind Siliguri',sans-serif;overflow-x:hidden;color:#fff;padding:20px 15px}
-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-#intro{position:fixed;inset:0;background:radial-gradient(circle,#36092e,#0d0211);z-index:100;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
-.gift{font-size:5.5rem;animation:b 1.5s infinite;margin-bottom:15px}
-@keyframes b{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-15px) scale(1.08)}}
-.title{font-size:1.55rem;color:#ffd1dc;margin-bottom:25px;font-weight:600;line-height:1.5}
-.btn{background:linear-gradient(45deg,#ff2a6d,#ff758c);color:#fff;border:none;padding:14px 32px;font-size:1.1rem;font-weight:600;border-radius:50px;cursor:pointer;box-shadow:0 0 25px rgba(255,42,109,.6);font-family:'Hind Siliguri',sans-serif;transition:.2s}
+body{min-height:100vh;background:radial-gradient(circle at top,#240b36,#0b0314);font-family:'Hind Siliguri',sans-serif;overflow-x:hidden;color:#fff;padding:20px 15px}
+canvas#fw{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#intro{position:fixed;inset:0;background:radial-gradient(circle,#380d36,#0a0210);z-index:100;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.envelope{font-size:5.5rem;animation:float 2s ease-in-out infinite;margin-bottom:15px;filter:drop-shadow(0 0 25px rgba(255,77,121,.8))}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-15px) rotate(3deg)}}
+.title{font-size:1.55rem;color:#ffd6e0;margin-bottom:25px;font-weight:600;line-height:1.5}
+.btn{background:linear-gradient(45deg,#ff2a6d,#ff758c);color:#fff;border:none;padding:14px 34px;font-size:1.1rem;font-weight:600;border-radius:50px;cursor:pointer;box-shadow:0 8px 25px rgba(255,42,109,.55);font-family:'Hind Siliguri',sans-serif;transition:.2s}
 .btn:active{transform:scale(.95)}
-.wrapper{position:relative;z-index:10;max-width:430px;margin:0 auto;display:none;flex-direction:column;gap:20px;padding-bottom:40px}
-.card{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.2);border-radius:26px;padding:30px 22px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.5)}
+.wrapper{position:relative;z-index:10;max-width:430px;margin:0 auto;display:none;flex-direction:column;gap:22px;padding-bottom:50px}
+.card{background:rgba(255,255,255,.07);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:28px 20px;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.5)}
 .m-btn{position:fixed;top:15px;right:15px;z-index:50;background:rgba(255,42,109,.85);border:1px solid rgba(255,255,255,.4);color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.2rem;box-shadow:0 4px 15px rgba(0,0,0,.4)}
-.yr{font-size:3.8rem;font-weight:700;background:linear-gradient(to right,#ff758c,#ffd1ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
-.name{font-family:'Great Vibes',cursive;font-size:3.5rem;color:#ff8fa3;margin:5px 0 15px;text-shadow:0 0 15px rgba(255,143,163,.6)}
-.msg{font-size:1.08rem;line-height:1.75;color:#f8e8ee;min-height:90px;margin-bottom:20px}
-.note{display:none;margin-top:18px;padding:16px;background:rgba(255,77,121,.22);border:1px solid rgba(255,143,163,.45);border-radius:16px;font-size:1.02rem;line-height:1.65;color:#fff0f5;animation:fade .6s ease}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.sec-title{font-size:1.35rem;font-weight:700;color:#ffb3c6;margin-bottom:15px}
-.promise-item{background:rgba(255,255,255,.06);border-left:4px solid #ff4d79;padding:12px 15px;border-radius:12px;text-align:left;margin-bottom:10px;font-size:.98rem;line-height:1.5;color:#f3e6f5}
-.heart-btn{font-size:2.6rem;background:none;border:none;cursor:pointer;animation:pulse 1.2s infinite;margin:10px 0}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.yr{font-family:'Poppins',sans-serif;font-size:3.8rem;font-weight:700;background:linear-gradient(to right,#ff9a9e,#fecfef,#ffd1ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
+.name{font-family:'Great Vibes',cursive;font-size:3.4rem;color:#ff8fa3;margin:5px 0 12px;text-shadow:0 0 18px rgba(255,143,163,.7)}
+.msg{font-size:1.05rem;line-height:1.75;color:#f8e8ee;min-height:85px}
+.sec-title{font-size:1.3rem;font-weight:700;color:#ffb3c6;margin-bottom:14px}
+
+/* কাউন্টডাউন বক্স */
+.timer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.t-box{background:rgba(255,77,121,.18);border:1px solid rgba(255,143,163,.35);border-radius:14px;padding:10px 5px}
+.t-num{font-family:'Poppins',sans-serif;font-size:1.5rem;font-weight:700;color:#fff}
+.t-lbl{font-size:.8rem;color:#ffd1dc}
+
+/* স্ক্র্যাচ কার্ড */
+.scratch-wrap{position:relative;width:100%;height:140px;border-radius:18px;overflow:hidden;border:2px dashed #ff8fa3;background:linear-gradient(135deg,#3b0d38,#1f0826);display:flex;justify-content:center;align-items:center;padding:15px}
+.secret-msg{font-size:1.05rem;line-height:1.6;color:#ffe3ec;font-weight:600}
+canvas#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:none}
+
+/* উইশ পিকার */
+.wish-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wish-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,179,198,.3);color:#fff;padding:12px 8px;border-radius:14px;font-family:'Hind Siliguri',sans-serif;font-size:.95rem;cursor:pointer;transition:.2s}
+.wish-btn.active{background:linear-gradient(45deg,#ff2a6d,#ff758c);border-color:#fff;font-weight:600;transform:scale(1.03)}
+.promise-item{background:rgba(255,255,255,.06);border-left:4px solid #ff4d79;padding:12px 14px;border-radius:12px;text-align:left;margin-bottom:10px;font-size:.96rem;line-height:1.55;color:#f3e6f5}
+.heart-btn{font-size:2.8rem;background:none;border:none;cursor:pointer;animation:pulse 1.2s infinite;margin:8px 0}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
 </style>
 </head>
 <body>
 
 <div id="intro">
-  <div class="gift">🎁</div>
-  <div class="title">লিপি, তোমার জন্য ২০২৭ সালের<br>একটি বিশেষ সারপ্রাইজ আছে ❤️</div>
-  <button type="button" class="btn" onclick="openCard()">সারপ্রাইজ ওপেন করো ✨</button>
+  <div class="envelope">💌</div>
+  <div class="title">লিপি, ২০২৭ সালের নতুন বছরের<br>একটি বিশেষ উপহার অপেক্ষা করছে ✨</div>
+  <button type="button" class="btn" onclick="openCard()">উপহারটি খোলো 🎁</button>
 </div>
 
 <canvas id="fw"></canvas>
@@ -42,29 +56,59 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:no
 <div class="wrapper" id="mainWrap">
   <button type="button" class="m-btn" id="mBtn" onclick="toggleM()">🔊</button>
 
+  <!-- মূল কার্ড -->
   <div class="card">
-    <div style="font-size:.85rem;letter-spacing:2px;color:#ffb3c6;font-weight:700">HAPPY NEW YEAR</div>
+    <div style="font-size:.85rem;letter-spacing:2.5px;color:#ffb3c6;font-weight:700">HAPPY NEW YEAR</div>
     <div class="yr">2027</div>
     <div class="name">Dearest Lipi ❤️</div>
     <div class="msg" id="txt"></div>
-    <button type="button" class="btn" onclick="showNote()">গোপন বার্তাটি পড়ো 💌</button>
-    <div class="note" id="note">
-      💖 <strong>প্রিয় লিপি,</strong><br>
-      নতুন বছরের প্রতিটি সূর্যোদয় তোমার মুখে হাসি ফোটাক। ২০২৬-এর সব সুন্দর স্মৃতি সাথে নিয়ে ২০২৭ সালেও আমি শুধু তোমারই পাশে থাকতে চাই। অনেক ভালোবাসি তোমায়! 🥂✨
+  </div>
+
+  <!-- ২০২৭ কাউন্টডাউন -->
+  <div class="card">
+    <div class="sec-title">২০২৭ শুরু হতে বাকি আর মাত্র ⏳</div>
+    <div class="timer-grid" id="timerBox">
+      <div class="t-box"><div class="t-num" id="d">00</div><div class="t-lbl">দিন</div></div>
+      <div class="t-box"><div class="t-num" id="h">00</div><div class="t-lbl">ঘণ্টা</div></div>
+      <div class="t-box"><div class="t-num" id="m">00</div><div class="t-lbl">মিনিট</div></div>
+      <div class="t-box"><div class="t-num" id="s">00</div><div class="t-lbl">সেকেন্ড</div></div>
     </div>
   </div>
 
+  <!-- স্ক্র্যাচ কার্ড -->
   <div class="card">
-    <div class="sec-title">২০২৭-এ তোমার জন্য আমার ৩টি প্রতিশ্রুতি 🤝</div>
-    <div class="promise-item">✨ <strong>১. সবসময় পাশে থাকা:</strong> তোমার যেকোনো ভালো বা খারাপ সময়ে ছায়ার মতো পাশে থাকবো।</div>
-    <div class="promise-item">😊 <strong>২. তোমার হাসির কারণ হওয়া:</strong> প্রতিটি দিন তোমাকে নতুন করে খুশি রাখার চেষ্টা করবো।</div>
-    <div class="promise-item">💖 <strong>৩. নিঃস্বার্থ ভালোবাসা:</strong> সময়ের সাথে সাথে আমাদের ভালোবাসা আরও গভীর আর সুন্দর করবো।</div>
+    <div class="sec-title">আঙুল দিয়ে ঘষে গোপন বার্তা দেখো ✨</div>
+    <div class="scratch-wrap">
+      <div class="secret-msg">💖 প্রিয় লিপি,<br>২০২৬-এর সব সুন্দর স্মৃতি সাথে নিয়ে ২০২৭ সালেও আমি শুধু তোমারই পাশে থাকতে চাই। অনেক ভালোবাসি তোমায়! 🥂</div>
+      <canvas id="scratchCanvas"></canvas>
+    </div>
   </div>
 
+  <!-- ২০২৭ উইশ বাটন -->
+  <div class="card">
+    <div class="sec-title">২০২৭-এ আমাদের প্রথম পরিকল্পনা কী হবে? 🌸</div>
+    <div class="wish-grid">
+      <button type="button" class="wish-btn" onclick="pickWish(this,'একসাথে সুন্দর কোথাও ঘুরতে যাওয়া ✈️')">ঘুরতে যাওয়া ✈️</button>
+      <button type="button" class="wish-btn" onclick="pickWish(this,'একসাথে বসে কফি আর আড্ডা দেওয়া ☕')">কফি ডেট ☕</button>
+      <button type="button" class="wish-btn" onclick="pickWish(this,'অনেক সুন্দর ছবি তোলা 📸')">ফটোশুট 📸</button>
+      <button type="button" class="wish-btn" onclick="pickWish(this,'সবসময় এভাবেই হাসিখুশি থাকা 😊')">হাসিখুশি থাকা 😊</button>
+    </div>
+    <div id="wishRes" style="margin-top:14px;font-size:.98rem;color:#ffd1dc;font-weight:600"></div>
+  </div>
+
+  <!-- ৩টি প্রতিশ্রুতি -->
+  <div class="card">
+    <div class="sec-title">নতুন বছরে তোমার জন্য ৩টি প্রতিশ্রুতি 🤝</div>
+    <div class="promise-item">✨ <strong>১. ছায়ার মতো পাশে থাকা:</strong> তোমার যেকোনো ভালো বা খারাপ সময়ে হাতটা শক্ত করে ধরে রাখবো।</div>
+    <div class="promise-item">😊 <strong>২. তোমার হাসির কারণ হওয়া:</strong> প্রতিটি দিন তোমাকে নতুন করে ভালো রাখার চেষ্টা করবো।</div>
+    <div class="promise-item">💖 <strong>৩. নিঃস্বার্থ ভালোবাসা:</strong> সময়ের সাথে সাথে আমাদের সম্পর্ককে আরও সুন্দর করবো।</div>
+  </div>
+
+  <!-- লাভ সেন্ডার -->
   <div class="card">
     <div class="sec-title">ভালোবাসা পাঠাতে হার্টে চাপ দাও 👇</div>
     <button type="button" class="heart-btn" onclick="loveRain()">❤️</button>
-    <div id="loveCount" style="font-size:.95rem;color:#ffd1dc">এখনো কোনো ভালোবাসা পাঠানো হয়নি</div>
+    <div id="loveCount" style="font-size:.95rem;color:#ffd1dc">হার্টে ট্যাপ করে ভালোবাসা পাঠাও</div>
   </div>
 </div>
 
@@ -72,31 +116,30 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:no
 var mBtn=document.getElementById('mBtn'),play=false,i=0,count=0,audioCtx=null,melodyTimer=null;
 var str="নতুন বছরের প্রতিটি মুহূর্ত তোমার জীবনে নিয়ে আসুক অফুরন্ত ভালোবাসা, সুখ আর সাফল্য। ২০২৭ সাল হোক আমাদের জীবনের সবচেয়ে সুন্দর এবং স্মরণীয় অধ্যায়... ✨";
 
-// রোমান্টিক মিউজিক বক্স মেলোডি (কোনো বাইরের লিংক ছাড়াই বাজবে)
-var notes=[523.25,659.25,783.99,1046.50,987.77,783.99,659.25,587.33,698.46,880.00,783.99,659.25,523.25,587.33,493.88,523.25];
+// হারমোনিক ইলেকট্রিক পিয়ানো সুর
+var chords=[[523.25,659.25],[587.33,783.99],[659.25,880.00],[587.33,783.99],[493.88,659.25],[523.25,783.99],[587.33,880.00],[523.25,659.25]];
 var step=0;
 
-function playNote(freq){
+function playChord(pair){
   if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
   if(audioCtx.state==='suspended') audioCtx.resume();
-  var osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-  osc.type='sine';
-  osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
-  gain.gain.setValueAtTime(0.18,audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+1.1);
-  osc.connect(gain);gain.connect(audioCtx.destination);
-  osc.start();osc.stop(audioCtx.currentTime+1.1);
+  pair.forEach((freq,idx)=>{
+    var osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+    osc.type=idx===0?'sine':'triangle';
+    osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+    gain.gain.setValueAtTime(idx===0?0.14:0.06,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0008,audioCtx.currentTime+1.4);
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    osc.start();osc.stop(audioCtx.currentTime+1.4);
+  });
 }
 
 function startMusic(){
   if(melodyTimer) clearInterval(melodyTimer);
   play=true;mBtn.innerText='🔊';
-  playNote(notes[step%notes.length]);step++;
-  melodyTimer=setInterval(()=>{
-    if(play){playNote(notes[step%notes.length]);step++}
-  },550);
+  playChord(chords[step%chords.length]);step++;
+  melodyTimer=setInterval(()=>{if(play){playChord(chords[step%chords.length]);step++}},650);
 }
-
 function toggleM(){
   if(play){play=false;mBtn.innerText='🔇';clearInterval(melodyTimer)}
   else{startMusic()}
@@ -105,46 +148,26 @@ function toggleM(){
 function openCard(){
   document.getElementById('intro').style.display='none';
   document.getElementById('mainWrap').style.display='flex';
-  startMusic();
-  typeW();fire();loveRain();
+  startMusic();typeW();fire();loveRain();initScratch();startTimer();
 }
+
 function typeW(){
   if(i<str.length){document.getElementById('txt').innerHTML+=str.charAt(i);i++;setTimeout(typeW,45)}
 }
-function showNote(){
-  document.getElementById('note').style.display='block';
-  loveRain();
-}
-function loveRain(){
-  count++;
-  if(count>1) document.getElementById('loveCount').innerText="তুমি "+count+" বার ভালোবাসা পাঠিয়েছো! 💖";
-  for(let h=0;h<18;h++){
-    let el=document.createElement('div');
-    el.innerText=['❤️','💖','✨','🌸','🥂'][Math.floor(Math.random()*5)];
-    el.style.cssText='position:fixed;left:'+Math.random()*95+'vw;bottom:-20px;font-size:'+(Math.random()*18+18)+'px;z-index:99;pointer-events:none;transition:transform 3s linear,opacity 3s';
-    document.body.appendChild(el);
-    setTimeout(()=>{el.style.transform='translateY(-105vh) rotate(360deg)';el.style.opacity='0'},50);
-    setTimeout(()=>el.remove(),3100);
-  }
-}
-function fire(){
-  var c=document.getElementById('fw'),x=c.getContext('2d'),p=[],cols=['#ff4d79','#ffbe0b','#ff006e','#8338ec','#00f5d4'];
-  c.width=window.innerWidth;c.height=window.innerHeight;
+
+// কাউন্টডাউন টাইমার
+function startTimer(){
+  var target=new Date("Jan 1, 2027 00:00:00").getTime();
   setInterval(()=>{
-    var cx=Math.random()*c.width,cy=Math.random()*(c.height*.5),cl=cols[Math.floor(Math.random()*cols.length)];
-    for(var k=0;k<35;k++){var a=(Math.PI*2*k)/35,s=Math.random()*4+1;p.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,al:1,cl:cl})}
-  },900);
-  function loop(){
-    x.fillStyle='rgba(9,4,20,0.22)';x.fillRect(0,0,c.width,c.height);
-    for(var j=p.length-1;j>=0;j--){
-      var o=p[j];o.x+=o.vx;o.y+=o.vy;o.vy+=.04;o.al-=.015;
-      if(o.al<=0)p.splice(j,1);
-      else{x.globalAlpha=o.al;x.beginPath();x.arc(o.x,o.y,2.5,0,Math.PI*2);x.fillStyle=o.cl;x.fill()}
-    }
-    requestAnimationFrame(loop);
-  }
-  loop();
+    var now=new Date().getTime(),diff=target-now;
+    if(diff<=0){document.getElementById('timerBox').innerHTML='<div style="grid-column:span 4;font-size:1.3rem;color:#ffd1dc;font-weight:700">🎉 শুভ নববর্ষ ২০২৭! 🎉</div>';return}
+    document.getElementById('d').innerText=Math.floor(diff/(1000*60*60*24));
+    document.getElementById('h').innerText=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    document.getElementById('m').innerText=Math.floor((diff%(1000*60*60))/(1000*60));
+    document.getElementById('s').innerText=Math.floor((diff%(1000*60))/1000);
+  },1000);
 }
-</script>
-</body>
-</html>
+
+// স্ক্র্যাচ কার্ড সেটআপ
+function initScratch(){
+  var sc=document.getElementById('scratchCanvas'),ctx=sc.getContext('2d');
