@@ -17,24 +17,19 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:no
 .btn:active{transform:scale(.95)}
 .wrapper{position:relative;z-index:10;max-width:430px;margin:0 auto;display:none;flex-direction:column;gap:20px;padding-bottom:40px}
 .card{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.2);border-radius:26px;padding:30px 22px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.5)}
-.m-btn{position:fixed;top:15px;right:15px;z-index:50;background:rgba(255,42,109,.8);border:1px solid rgba(255,255,255,.4);color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.2rem;box-shadow:0 4px 15px rgba(0,0,0,.4)}
+.m-btn{position:fixed;top:15px;right:15px;z-index:50;background:rgba(255,42,109,.85);border:1px solid rgba(255,255,255,.4);color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.2rem;box-shadow:0 4px 15px rgba(0,0,0,.4)}
 .yr{font-size:3.8rem;font-weight:700;background:linear-gradient(to right,#ff758c,#ffd1ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
-.name{font-family:'Great Vibes',cursive;font-size:3.3rem;color:#ff8fa3;margin:5px 0 15px;text-shadow:0 0 15px rgba(255,143,163,.6)}
+.name{font-family:'Great Vibes',cursive;font-size:3.5rem;color:#ff8fa3;margin:5px 0 15px;text-shadow:0 0 15px rgba(255,143,163,.6)}
 .msg{font-size:1.08rem;line-height:1.75;color:#f8e8ee;min-height:90px;margin-bottom:20px}
 .note{display:none;margin-top:18px;padding:16px;background:rgba(255,77,121,.22);border:1px solid rgba(255,143,163,.45);border-radius:16px;font-size:1.02rem;line-height:1.65;color:#fff0f5;animation:fade .6s ease}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .sec-title{font-size:1.35rem;font-weight:700;color:#ffb3c6;margin-bottom:15px}
 .promise-item{background:rgba(255,255,255,.06);border-left:4px solid #ff4d79;padding:12px 15px;border-radius:12px;text-align:left;margin-bottom:10px;font-size:.98rem;line-height:1.5;color:#f3e6f5}
-.heart-btn{font-size:2.5rem;background:none;border:none;cursor:pointer;animation:pulse 1.2s infinite;margin:10px 0}
+.heart-btn{font-size:2.6rem;background:none;border:none;cursor:pointer;animation:pulse 1.2s infinite;margin:10px 0}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
 </style>
 </head>
 <body>
-
-<audio id="bgm" loop preload="auto">
-  <source src="https://google.com" type="audio/ogg">
-  <source src="https://soundhelix.com" type="audio/mpeg">
-</audio>
 
 <div id="intro">
   <div class="gift">🎁</div>
@@ -74,19 +69,44 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:no
 </div>
 
 <script>
-var bgm=document.getElementById('bgm'),mBtn=document.getElementById('mBtn'),play=false,i=0,count=0;
+var mBtn=document.getElementById('mBtn'),play=false,i=0,count=0,audioCtx=null,melodyTimer=null;
 var str="নতুন বছরের প্রতিটি মুহূর্ত তোমার জীবনে নিয়ে আসুক অফুরন্ত ভালোবাসা, সুখ আর সাফল্য। ২০২৭ সাল হোক আমাদের জীবনের সবচেয়ে সুন্দর এবং স্মরণীয় অধ্যায়... ✨";
+
+// রোমান্টিক মিউজিক বক্স মেলোডি (কোনো বাইরের লিংক ছাড়াই বাজবে)
+var notes=[523.25,659.25,783.99,1046.50,987.77,783.99,659.25,587.33,698.46,880.00,783.99,659.25,523.25,587.33,493.88,523.25];
+var step=0;
+
+function playNote(freq){
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  var osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type='sine';
+  osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+  gain.gain.setValueAtTime(0.18,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+1.1);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start();osc.stop(audioCtx.currentTime+1.1);
+}
+
+function startMusic(){
+  if(melodyTimer) clearInterval(melodyTimer);
+  play=true;mBtn.innerText='🔊';
+  playNote(notes[step%notes.length]);step++;
+  melodyTimer=setInterval(()=>{
+    if(play){playNote(notes[step%notes.length]);step++}
+  },550);
+}
+
+function toggleM(){
+  if(play){play=false;mBtn.innerText='🔇';clearInterval(melodyTimer)}
+  else{startMusic()}
+}
 
 function openCard(){
   document.getElementById('intro').style.display='none';
   document.getElementById('mainWrap').style.display='flex';
-  bgm.volume=0.8;
-  bgm.play().then(()=>{play=true;mBtn.innerText='🔊'}).catch(()=>{mBtn.innerText='🔇'});
+  startMusic();
   typeW();fire();loveRain();
-}
-function toggleM(){
-  if(play){bgm.pause();mBtn.innerText='🔇';play=false}
-  else{bgm.play();mBtn.innerText='🔊';play=true}
 }
 function typeW(){
   if(i<str.length){document.getElementById('txt').innerHTML+=str.charAt(i);i++;setTimeout(typeW,45)}
